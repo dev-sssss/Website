@@ -1,14 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import {
-  ArrowRight, Code2, Smartphone, Gamepad2, Cloud, Brain, Cog, GraduationCap,
+  ArrowRight, ArrowUpRight, Code2, Smartphone, Gamepad2, Cloud, Brain, Cog, GraduationCap,
   ShieldCheck, Zap, Users, Sparkles
 } from "lucide-react";
-import { HeroLogo } from "@/components/HeroLogo";
+import { Suspense, lazy } from "react";
 import { Reveal } from "@/components/Reveal";
 import { TiltCard } from "@/components/TiltCard";
 import { Counter } from "@/components/Counter";
 import { Marquee } from "@/components/Marquee";
+import { SplitText } from "@/components/SplitText";
+import { MagneticButton } from "@/components/MagneticButton";
+import { PinnedServices } from "@/components/PinnedServices";
+
+const BlobHero = lazy(() => import("@/components/BlobHero").then(m => ({ default: m.BlobHero })));
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -37,14 +42,14 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const services = [
-  { icon: Code2, title: "Web Development", desc: "Modern, blazing-fast web apps with React, Next.js & full-stack architecture." },
-  { icon: Smartphone, title: "App Development", desc: "Native Android, iOS and cross-platform mobile experiences." },
-  { icon: Gamepad2, title: "Game Development", desc: "Immersive 2D & 3D games crafted with Unity and Unreal." },
-  { icon: Cloud, title: "Cloud Solutions", desc: "AWS hosting, cloud migration, server management & scalable infra." },
-  { icon: Brain, title: "AI Integrations", desc: "Bring AI to your product: LLMs, vision, automation & data pipelines." },
-  { icon: Cog, title: "DevOps Services", desc: "CI/CD pipelines, IaC, observability & reliable deployments." },
-  { icon: GraduationCap, title: "Training & Interns", desc: "Mentor-led internship & training programs for next-gen engineers." },
+const pinned = [
+  { num: "01", title: "Web Development", desc: "Modern, blazing-fast web apps with React, Next.js and full-stack architecture.", tag: "Frontend · Backend" },
+  { num: "02", title: "Mobile Apps", desc: "Native Android, iOS and cross-platform mobile experiences built for scale.", tag: "iOS · Android · Flutter" },
+  { num: "03", title: "Game Studios", desc: "Immersive 2D & 3D games crafted with Unity and Unreal for every platform.", tag: "Unity · Unreal" },
+  { num: "04", title: "Cloud & AWS", desc: "Cloud architecture, AWS hosting, migration, server management and scale.", tag: "AWS · GCP · Azure" },
+  { num: "05", title: "AI Integrations", desc: "LLMs, vision, automation and data pipelines — bring AI into your product.", tag: "LLM · Vision · MLOps" },
+  { num: "06", title: "DevOps", desc: "CI/CD pipelines, infrastructure-as-code, observability and reliability.", tag: "CI/CD · IaC · SRE" },
+  { num: "07", title: "Training & Internships", desc: "Mentor-led programs preparing the next generation of software engineers.", tag: "Bootcamp · Mentorship" },
 ];
 
 const features = [
@@ -63,58 +68,66 @@ const process = [
 ];
 
 const techStack = ["React", "Next.js", "Node.js", "TypeScript", "AWS", "Docker", "Kubernetes", "Python", "TensorFlow", "Unity", "Flutter", "PostgreSQL"];
+const services = [Code2, Smartphone, Gamepad2, Cloud, Brain, Cog, GraduationCap];
 
 function Home() {
   return (
     <>
-      {/* HERO */}
-      <section className="relative min-h-[92vh] flex items-center overflow-hidden">
-        <div className="absolute inset-0 bg-grid opacity-50" />
-        <div className="absolute -top-32 left-1/4 h-96 w-96 rounded-full bg-[var(--brand-blue)]/30 blur-3xl animate-float" />
-        <div className="absolute -bottom-32 right-1/4 h-96 w-96 rounded-full bg-[var(--brand-gold)]/25 blur-3xl animate-float" style={{ animationDelay: "2s" }} />
+      {/* HERO — full-bleed 3D blob */}
+      <section className="relative h-[100svh] min-h-[700px] w-full overflow-hidden">
+        <Suspense fallback={<div className="absolute inset-0 bg-gradient-to-br from-[var(--brand-blue)]/30 via-background to-[var(--brand-gold)]/20" />}>
+          <BlobHero />
+        </Suspense>
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/60 via-transparent to-background" />
 
-        <div className="container-x relative grid lg:grid-cols-2 gap-12 items-center py-16">
-          <div>
-            <motion.span
-              initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-border bg-card/60 backdrop-blur text-xs uppercase tracking-[0.25em] text-muted-foreground"
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-[var(--brand-gold)] animate-pulse" />
-              Software Development Company
-            </motion.span>
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.7 }}
-              className="mt-5 font-heading text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.05]"
-            >
-              Engineering{" "}
-              <span className="text-gradient-brand">tomorrow's software</span>, today.
-            </motion.h1>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, duration: 0.7 }}
-              className="mt-6 text-base md:text-lg text-muted-foreground max-w-xl"
-            >
-              Sensetronix Software Services builds custom web, mobile, game, cloud and AI products — paired with DevOps and an industry-ready training program.
-            </motion.p>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}
-              className="mt-8 flex flex-wrap gap-3"
-            >
-              <Link to="/services" className="group inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-gradient-to-r from-[var(--brand-blue)] to-[var(--brand-gold)] text-white font-semibold hover:opacity-90 transition glow-blue">
-                Explore Services <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition" />
-              </Link>
-              <Link to="/contact" className="inline-flex items-center px-6 py-3 rounded-lg border border-border bg-card/50 backdrop-blur font-semibold hover:bg-muted transition">
-                Start a Project
-              </Link>
-            </motion.div>
-          </div>
+        <div className="container-x relative z-10 flex h-full flex-col justify-end pb-16 md:pb-24">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="flex items-center gap-3 text-xs uppercase tracking-[0.35em] text-muted-foreground"
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--brand-gold)] animate-pulse" />
+            Software Development Studio · Est. India
+          </motion.div>
 
-          <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, delay: 0.2 }}>
-            <HeroLogo />
-            <div className="text-center mt-6">
-              <p className="font-display text-2xl md:text-3xl tracking-[0.25em] text-gradient-brand">SENSETRONIX</p>
-              <p className="mt-1 text-xs uppercase tracking-[0.35em] text-muted-foreground">Software Services</p>
+          <SplitText
+            text="Engineering tomorrow's software, today."
+            as="h1"
+            className="mt-6 font-display text-[clamp(2.5rem,8vw,7.5rem)] font-extrabold leading-[0.95] max-w-[16ch] tracking-tighter"
+          />
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.9, duration: 0.8 }}
+            className="mt-10 flex flex-col md:flex-row md:items-end md:justify-between gap-8"
+          >
+            <p className="text-base md:text-lg text-muted-foreground max-w-md">
+              Sensetronix builds custom web, mobile, game, cloud and AI products — paired with DevOps and an industry-ready training program.
+            </p>
+            <div className="flex flex-wrap items-center gap-4">
+              <MagneticButton>
+                <Link to="/contact" className="group inline-flex items-center gap-3 rounded-full bg-foreground text-background pl-6 pr-2 py-2 font-medium">
+                  Start a project
+                  <span className="grid h-10 w-10 place-items-center rounded-full bg-[var(--brand-gold)] text-black transition-transform group-hover:rotate-45">
+                    <ArrowUpRight className="h-4 w-4" />
+                  </span>
+                </Link>
+              </MagneticButton>
+              <MagneticButton strength={0.25}>
+                <Link to="/services" className="inline-flex items-center gap-2 rounded-full border border-border bg-background/40 backdrop-blur px-6 py-3 text-sm font-medium hover:bg-background/70">
+                  Explore services <ArrowRight className="h-4 w-4" />
+                </Link>
+              </MagneticButton>
             </div>
           </motion.div>
+        </div>
+
+        {/* scroll cue */}
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-[10px] uppercase tracking-[0.35em] text-muted-foreground">
+          <span>Scroll</span>
+          <span className="h-8 w-px bg-gradient-to-b from-foreground/60 to-transparent animate-pulse" />
         </div>
       </section>
 
@@ -123,35 +136,53 @@ function Home() {
         <Marquee items={techStack} />
       </section>
 
-      {/* STATS */}
-      <section className="py-20">
-        <div className="container-x grid grid-cols-2 md:grid-cols-4 gap-8">
-          <Reveal><Counter to={50} label="Projects Delivered" /></Reveal>
-          <Reveal delay={0.1}><Counter to={30} label="Happy Clients" /></Reveal>
-          <Reveal delay={0.2}><Counter to={100} label="Interns Trained" /></Reveal>
-          <Reveal delay={0.3}><Counter to={7} suffix="" label="Core Services" /></Reveal>
+      {/* MANIFESTO */}
+      <section className="py-32 md:py-44">
+        <div className="container-x grid lg:grid-cols-12 gap-10">
+          <div className="lg:col-span-3">
+            <span className="text-xs uppercase tracking-[0.3em] text-[var(--brand-gold)]">(About)</span>
+          </div>
+          <div className="lg:col-span-9">
+            <SplitText
+              text="We are a small, senior team designing and shipping software that companies depend on — from first concept to production at scale."
+              as="p"
+              className="font-display text-3xl md:text-5xl lg:text-6xl font-semibold leading-[1.05] tracking-tight"
+              stagger={0.03}
+            />
+            <Reveal delay={0.2}>
+              <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+                <Counter to={50} label="Projects delivered" />
+                <Counter to={30} label="Happy clients" />
+                <Counter to={100} label="Interns trained" />
+                <Counter to={7} suffix="" label="Core services" />
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
 
-      {/* SERVICES */}
-      <section className="py-20 relative">
-        <div className="container-x">
+      {/* PINNED HORIZONTAL SERVICES */}
+      <PinnedServices items={pinned} />
+
+      {/* WHY US */}
+      <section className="py-28 relative overflow-hidden">
+        <div className="absolute inset-0 bg-grid opacity-25" />
+        <div className="container-x relative">
           <Reveal>
-            <div className="text-center max-w-2xl mx-auto">
-              <span className="text-xs uppercase tracking-[0.3em] text-[var(--brand-gold)]">What we do</span>
-              <h2 className="mt-3 font-heading text-3xl md:text-5xl font-bold">Services that ship outcomes</h2>
-              <p className="mt-4 text-muted-foreground">From idea to launch — end-to-end software services for ambitious teams.</p>
+            <div className="max-w-3xl">
+              <span className="text-xs uppercase tracking-[0.3em] text-[var(--brand-gold)]">Why Sensetronix</span>
+              <h2 className="mt-3 font-display text-4xl md:text-6xl font-bold tracking-tight">
+                Built to deliver. <span className="text-gradient-brand">Designed to delight.</span>
+              </h2>
             </div>
           </Reveal>
-          <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {services.map((s, i) => (
-              <Reveal key={s.title} delay={i * 0.05}>
-                <TiltCard className="group h-full rounded-2xl border border-border bg-card/60 backdrop-blur p-7 hover:border-[var(--brand-blue)]/60 transition-all hover:shadow-xl">
-                  <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-[var(--brand-blue)]/20 to-[var(--brand-gold)]/20 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
-                    <s.icon className="h-6 w-6 text-[var(--brand-blue)]" />
-                  </div>
-                  <h3 className="font-heading text-xl font-semibold">{s.title}</h3>
-                  <p className="mt-2 text-sm text-muted-foreground">{s.desc}</p>
+          <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {features.map((f, i) => (
+              <Reveal key={f.title} delay={i * 0.08}>
+                <TiltCard className="h-full rounded-2xl border border-border bg-card/60 p-7 hover:-translate-y-1 transition">
+                  <f.icon className="h-7 w-7 text-[var(--brand-gold)]" />
+                  <h3 className="mt-5 font-display text-xl font-semibold">{f.title}</h3>
+                  <p className="mt-2 text-sm text-muted-foreground">{f.desc}</p>
                 </TiltCard>
               </Reveal>
             ))}
@@ -159,77 +190,62 @@ function Home() {
         </div>
       </section>
 
-      {/* WHY US */}
-      <section className="py-20 relative overflow-hidden">
-        <div className="absolute inset-0 bg-grid opacity-30" />
-        <div className="container-x relative">
+      {/* PROCESS */}
+      <section className="py-28">
+        <div className="container-x">
           <Reveal>
-            <div className="text-center max-w-2xl mx-auto">
-              <span className="text-xs uppercase tracking-[0.3em] text-[var(--brand-gold)]">Why Sensetronix</span>
-              <h2 className="mt-3 font-heading text-3xl md:text-5xl font-bold">Built to deliver, designed to delight</h2>
+            <div className="max-w-3xl">
+              <span className="text-xs uppercase tracking-[0.3em] text-[var(--brand-gold)]">Process</span>
+              <h2 className="mt-3 font-display text-4xl md:text-6xl font-bold tracking-tight">From idea to impact.</h2>
             </div>
           </Reveal>
-          <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {features.map((f, i) => (
-              <Reveal key={f.title} delay={i * 0.08}>
-                <div className="h-full rounded-2xl border border-border bg-card/60 p-6 hover:-translate-y-1 transition">
-                  <f.icon className="h-7 w-7 text-[var(--brand-gold)]" />
-                  <h3 className="mt-4 font-heading font-semibold">{f.title}</h3>
-                  <p className="mt-2 text-sm text-muted-foreground">{f.desc}</p>
+          <div className="mt-14 grid gap-px bg-border rounded-2xl overflow-hidden border border-border">
+            {process.map((p, i) => (
+              <Reveal key={p.step} delay={i * 0.05}>
+                <div className="grid md:grid-cols-12 gap-6 bg-background p-8 md:p-10 group hover:bg-card transition">
+                  <div className="md:col-span-2 font-display text-3xl md:text-4xl text-gradient-brand">{p.step}</div>
+                  <h3 className="md:col-span-3 font-display text-2xl md:text-3xl font-semibold group-hover:translate-x-1 transition">{p.title}</h3>
+                  <p className="md:col-span-6 text-muted-foreground self-center">{p.desc}</p>
+                  <div className="md:col-span-1 flex justify-end items-center">
+                    <ArrowRight className="h-5 w-5 text-muted-foreground group-hover:text-[var(--brand-gold)] group-hover:translate-x-1 transition" />
+                  </div>
                 </div>
               </Reveal>
+            ))}
+          </div>
+          <div className="mt-10 grid sm:grid-cols-7 gap-2 opacity-70">
+            {services.map((Icon, i) => (
+              <div key={i} className="flex justify-center py-4 border border-border rounded-xl">
+                <Icon className="h-5 w-5" />
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* PROCESS */}
-      <section className="py-20">
-        <div className="container-x">
-          <Reveal>
-            <div className="text-center max-w-2xl mx-auto">
-              <span className="text-xs uppercase tracking-[0.3em] text-[var(--brand-gold)]">Our process</span>
-              <h2 className="mt-3 font-heading text-3xl md:text-5xl font-bold">From idea to impact</h2>
-            </div>
-          </Reveal>
-          <div className="mt-14 relative">
-            <div className="absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-[var(--brand-blue)] via-[var(--brand-gold)] to-transparent hidden md:block" />
-            <div className="space-y-10">
-              {process.map((p, i) => (
-                <Reveal key={p.step} delay={i * 0.06}>
-                  <div className={`md:grid md:grid-cols-2 gap-8 items-center ${i % 2 ? "md:[direction:rtl]" : ""}`}>
-                    <div className="md:[direction:ltr]">
-                      <div className="rounded-2xl border border-border bg-card/60 p-6">
-                        <div className="font-display text-3xl text-gradient-brand">{p.step}</div>
-                        <h3 className="mt-2 font-heading text-2xl font-semibold">{p.title}</h3>
-                        <p className="mt-2 text-muted-foreground">{p.desc}</p>
-                      </div>
-                    </div>
-                    <div className="hidden md:flex justify-center">
-                      <div className="h-4 w-4 rounded-full bg-gradient-to-br from-[var(--brand-blue)] to-[var(--brand-gold)] ring-8 ring-background" />
-                    </div>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* CTA */}
-      <section className="py-20">
+      <section className="py-28">
         <div className="container-x">
           <Reveal>
-            <div className="relative overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-[var(--brand-blue)]/15 via-card to-[var(--brand-gold)]/15 p-10 md:p-16 text-center">
-              <div className="absolute inset-0 bg-grid opacity-30" />
-              <div className="relative">
-                <h2 className="font-heading text-3xl md:text-5xl font-bold">Let's build something great.</h2>
-                <p className="mt-4 text-muted-foreground max-w-xl mx-auto">
-                  Tell us about your idea — we'll respond within one business day with a clear plan.
+            <div className="relative overflow-hidden rounded-[2rem] border border-border bg-gradient-to-br from-[var(--brand-blue)]/20 via-card to-[var(--brand-gold)]/20 p-12 md:p-20">
+              <div className="absolute inset-0 bg-grid opacity-25" />
+              <div className="relative max-w-3xl">
+                <SplitText
+                  text="Let's build something great together."
+                  as="h2"
+                  className="font-display text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight"
+                />
+                <p className="mt-6 text-muted-foreground max-w-xl">
+                  Tell us about your idea — we'll respond within one business day with a clear plan and proposal.
                 </p>
-                <Link to="/contact" className="mt-8 inline-flex items-center gap-2 px-7 py-3.5 rounded-lg bg-gradient-to-r from-[var(--brand-blue)] to-[var(--brand-gold)] text-white font-semibold glow-blue">
-                  Start a Conversation <ArrowRight className="h-4 w-4" />
-                </Link>
+                <MagneticButton>
+                  <Link to="/contact" className="mt-10 group inline-flex items-center gap-3 rounded-full bg-foreground text-background pl-6 pr-2 py-2 font-medium">
+                    Start a conversation
+                    <span className="grid h-10 w-10 place-items-center rounded-full bg-[var(--brand-gold)] text-black transition-transform group-hover:rotate-45">
+                      <ArrowUpRight className="h-4 w-4" />
+                    </span>
+                  </Link>
+                </MagneticButton>
               </div>
             </div>
           </Reveal>
