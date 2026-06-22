@@ -34,8 +34,9 @@
   --color-brand-gold: var(--brand-gold);
   --color-brand-blue-soft: var(--brand-blue-soft);
   --color-brand-gold-soft: var(--brand-gold-soft);
-  --font-display: "Orbitron", "Ethnocentric", system-ui, sans-serif;
-  --font-heading: "Space Grotesk", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Space Grotesk", system-ui, sans-serif;
+  --font-heading: "Bricolage Grotesque", "Space Grotesk", system-ui, sans-serif;
+  --font-wordmark: "Orbitron", system-ui, sans-serif;
   --font-sans: "Inter", system-ui, sans-serif;
 }
 
@@ -96,8 +97,13 @@
     border-color: var(--color-border);
   }
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
   }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+  .lenis.lenis-stopped { overflow: hidden; }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
@@ -106,9 +112,23 @@
     overflow-x: hidden;
   }
   h1, h2, h3, h4 {
-    font-family: var(--font-heading);
-    letter-spacing: -0.02em;
+    font-family: var(--font-display);
+    letter-spacing: -0.035em;
+    font-weight: 700;
   }
+  .font-wordmark { font-family: var(--font-wordmark); letter-spacing: 0.18em; }
+
+  @media (pointer: fine) {
+    body, a, button { cursor: none; }
+  }
+}
+
+@utility noise {
+  position: relative;
+}
+@utility mask-fade-b {
+  -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent);
+  mask-image: linear-gradient(to bottom, black 70%, transparent);
 }
 
 @utility container-x {
