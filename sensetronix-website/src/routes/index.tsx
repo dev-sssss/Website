@@ -14,6 +14,8 @@ import { Counter } from "@/components/Counter";
 import { Marquee } from "@/components/Marquee";
 import { ProcessTimeline } from "@/components/ProcessTimeline";
 import { ShuffleText } from "@/components/ShuffleText";
+import TextPressure from "@/components/TextPressure";
+import Shuffle from "@/components/Shuffle";
 import { SpaceButton } from "@/components/SpaceButton";
 import { MatrixBackground } from "@/components/MatrixBackground";
 
@@ -68,43 +70,72 @@ function Home() {
     <>
       {/* HERO */}
       <section className="relative min-h-[92vh] flex items-center overflow-hidden">
-        <div className="absolute inset-0 bg-grid opacity-50" />
-        <div className="absolute -top-32 left-1/4 h-96 w-96 rounded-full bg-[var(--brand-blue)]/30 blur-3xl animate-float" />
-        <div className="absolute -bottom-32 right-1/4 h-96 w-96 rounded-full bg-[var(--brand-gold)]/25 blur-3xl animate-float" style={{ animationDelay: "2s" }} />
+        <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', zIndex: 0 }}>
+          <Suspense fallback={<div className="w-full h-full" />}>
+            <Spline
+              scene="https://prod.spline.design/9dD6rMW5ITh4BWE9/scene.splinecode"
+              style={{ width: '100%', height: '100%' }}
+            />
+          </Suspense>
+        </div>
 
-        <div className="container-x relative grid lg:grid-cols-2 gap-12 items-center py-16">
-          <div>
+        {/* Floating element taking up 1/4 (25%) of the right side — hidden on mobile */}
+        <div className="hidden lg:block" style={{ position: 'absolute', top: '50%', right: '2%', width: '25%', height: '70%', transform: 'translateY(-50%)', zIndex: 5, pointerEvents: 'none' }}>
+          <Suspense fallback={null}>
+            <Spline
+              className="mix-blend-screen"
+              scene="https://prod.spline.design/5YLVEtbsNO10pwhh/scene.splinecode"
+              style={{ width: '100%', height: '100%', backgroundColor: 'transparent' }}
+            />
+          </Suspense>
+        </div>
 
-            <div className="mt-5 flex flex-col">
-              <h1 className="flex flex-col">
-                <ShuffleText
-                  text="SENSETRONIX"
-                  className="font-display text-4xl sm:text-5xl md:text-[3.5rem] lg:text-[4rem] xl:text-[4.5rem] font-bold tracking-tight text-gradient-brand leading-none mb-1 md:mb-2"
+        <div className="container-x relative py-12 sm:py-16 z-10 w-full max-w-7xl mr-auto text-left lg:pl-16 pointer-events-none">
+          <div className="flex flex-col items-start">
+
+            <div className="space-y-4 md:space-y-6 text-left w-full">
+                
+                <div className="flex flex-col gap-0 md:gap-2 w-full z-20 pt-12 md:pt-4">
+                  {/* Load Pricedown (San Andreas theme) font */}
+                  <link href="https://fonts.cdnfonts.com/css/pricedown" rel="stylesheet" />
+                  <h1 className="font-display text-4xl sm:text-6xl md:text-[5rem] lg:text-[6.5rem] xl:text-[8rem] font-black tracking-tight text-gradient-brand leading-none drop-shadow-2xl uppercase relative inline-block">
+                    <span className="animate-pulse" style={{ fontFamily: "'Pricedown', 'Impact', sans-serif", fontSize: "1.4em", verticalAlign: "baseline", color: "#00d4ff", textShadow: "0 0 20px rgba(0,212,255,0.5), 0 0 40px rgba(0,212,255,0.3)" }}>S</span>ensetronix
+                  </h1>
+                  <h2 className="font-display text-3xl sm:text-5xl md:text-[4rem] lg:text-[5.5rem] xl:text-[7rem] font-black tracking-tight text-white leading-none drop-shadow-xl uppercase">
+                    <span className="animate-pulse" style={{ fontFamily: "'Pricedown', 'Impact', sans-serif", fontSize: "1.4em", verticalAlign: "baseline", color: "#00d4ff", textShadow: "0 0 20px rgba(0,212,255,0.5), 0 0 40px rgba(0,212,255,0.3)" }}>S</span>oftware
+                  </h2>
+                  <h2 className="font-display text-3xl sm:text-5xl md:text-[4rem] lg:text-[5.5rem] xl:text-[7rem] font-black tracking-tight text-white leading-none drop-shadow-xl uppercase">
+                    <span className="animate-pulse" style={{ fontFamily: "'Pricedown', 'Impact', sans-serif", fontSize: "1.4em", verticalAlign: "baseline", color: "#00d4ff", textShadow: "0 0 20px rgba(0,212,255,0.5), 0 0 40px rgba(0,212,255,0.3)" }}>S</span>ervices
+                  </h2>
+                </div>
+
+              </div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
+                className="max-w-4xl mr-auto text-sm md:text-base text-muted-foreground/90 font-light mt-8 lg:mt-12 text-left leading-relaxed uppercase tracking-[0.1em] md:tracking-wider overflow-hidden"
+              >
+                <Shuffle
+                  text="custom website development | mobile App development | game development | cloud Infrastructure | Al Integrations | DevOps | Internship & training"
+                  shuffleDirection="right"
+                  duration={0.35}
+                  animationMode="evenodd"
+                  shuffleTimes={1}
+                  ease="power3.out"
+                  stagger={0.03}
+                  threshold={0.1}
+                  triggerOnce={true}
+                  triggerOnHover={true}
+                  respectReducedMotion={true}
+                  loop={false}
+                  loopDelay={0}
                 />
-                <ShuffleText
-                  text="SOFTWARE SERVICES"
-                  delay={0.6}
-                  className="font-display text-base sm:text-lg md:text-xl lg:text-2xl font-bold tracking-[0.2em] md:tracking-[0.25em] text-foreground uppercase"
-                />
-              </h1>
-            </div>
-
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2, duration: 0.7 }}
-              className="mt-6 md:mt-8 text-xl md:text-2xl text-foreground font-heading font-medium tracking-wide"
-            >
-              wending machine
-            </motion.h2>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.4, duration: 0.7 }}
-              className="mt-4 text-base md:text-lg text-muted-foreground max-w-xl"
-            >
-              Building custom web, mobile, game, cloud and AI products — paired with DevOps and an industry-ready training program.
-            </motion.p>
+              </motion.div>
             <motion.div
               initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}
-              className="mt-8 flex flex-wrap gap-3"
+              className="mt-8 flex flex-wrap gap-3 justify-start pointer-events-auto"
             >
               <SpaceButton to="/services" className="group">
                 Explore Services <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition" />
@@ -114,39 +145,6 @@ function Home() {
               </SpaceButton>
             </motion.div>
           </div>
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, delay: 0.2 }}
-            className="relative h-[400px] sm:h-[500px] lg:h-[550px] w-full overflow-hidden spline-container"
-          >
-            <Suspense
-              fallback={
-                <div className="flex h-full w-full items-center justify-center">
-                  <div className="h-12 w-12 rounded-full border-2 border-[var(--brand-blue)] border-t-transparent animate-spin" />
-                </div>
-              }
-            >
-              <div
-                style={{
-                  position: 'absolute',
-                  top: '50%',
-                  left: '50%',
-                  width: 1200,
-                  height: 1200,
-                  transform: 'translate(-50%, -50%) scale(0.5)',
-                  transformOrigin: 'center center',
-                  mixBlendMode: 'screen',
-                }}
-              >
-                <Spline
-                  scene="https://prod.spline.design/Vx9Ecn0Z90Wq-qPG/scene.splinecode"
-                  style={{ width: '100%', height: '100%', backgroundColor: 'transparent', pointerEvents: 'none' }}
-                />
-              </div>
-            </Suspense>
-          </motion.div>
         </div>
       </section>
 

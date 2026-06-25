@@ -97,6 +97,7 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en" className="dark">
       <head>
         <HeadContent />
+        <script type="module" src="https://unpkg.com/@splinetool/viewer@1.12.97/build/spline-viewer.js"></script>
       </head>
       <body>
         {children}
@@ -110,8 +111,23 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   return (
     <QueryClientProvider client={queryClient}>
+      {/* @ts-expect-error spline-viewer is a custom element */}
+      <spline-viewer
+        id="spline-bg"
+        url="https://prod.spline.design/jpjdO2kO8sXfZtwX/scene.splinecode"
+        style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          width: '100vw',
+          height: '100vh',
+          zIndex: -1,
+          pointerEvents: 'none',
+          opacity: 0.6,
+        }}
+      />
       <Navbar />
-      <main className="min-h-screen pt-16">
+      <main className="min-h-screen pt-16" style={{ position: 'relative', zIndex: 1 }}>
         <Outlet />
       </main>
       <Footer />

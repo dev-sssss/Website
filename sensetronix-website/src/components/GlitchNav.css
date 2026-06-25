@@ -1,7 +1,6 @@
 /* From Uiverse.io by InfinityLoopGames */ 
 .glitch-nav-container {
-  display: flex;
-  flex-direction: row;
+  /* Tailwind handles display property to allow responsive hiding */
 }
 
 .radio-wrapper {

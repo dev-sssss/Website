@@ -174,3 +174,21 @@
   pointer-events: none !important;
   z-index: -9999 !important;
 }
+
+/* Force transparent background / blending on all Spline canvases */
+spline-viewer canvas,
+.spline-container canvas {
+  background: transparent !important;
+  background-color: transparent !important;
+  mix-blend-mode: screen !important;
+}
+
+/* Hide Spline watermark on fixed background viewer */
+spline-viewer#spline-bg::part(logo) {
+  display: none !important;
+}
+
+/* Hide Spline logo/watermark globally */
+spline-viewer::part(logo) {
+  display: none !important;
+}

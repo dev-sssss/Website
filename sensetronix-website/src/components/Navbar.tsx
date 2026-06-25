@@ -5,6 +5,7 @@ import { useState } from "react";
 import logoAsset from "@/assets/logo.asset.json";
 import "./GlitchNav.css";
 import { SpaceButton } from "./SpaceButton";
+import { MobileMenuButton } from "./MobileMenuButton";
 
 const links = [
   { to: "/", label: "Home" },
@@ -27,13 +28,13 @@ export function Navbar() {
     >
       <div className="container-x flex items-center justify-between h-16">
         <Link to="/" className="flex items-center gap-2.5 group">
-          <img src={logoAsset.url} alt="Sensetronix" className="h-9 w-9 rounded-md transition-transform group-hover:rotate-12" />
-          <span className="font-display text-base sm:text-lg tracking-[0.15em] text-gradient-brand">
+          <img src={logoAsset.url} alt="Sensetronix" className="h-8 w-8 sm:h-9 sm:w-9 rounded-md transition-transform group-hover:rotate-12" />
+          <span className="font-display text-sm sm:text-base md:text-lg tracking-[0.1em] sm:tracking-[0.15em] text-gradient-brand">
             SENSETRONIX
           </span>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-1 glitch-nav-container">
+        <nav className="hidden lg:flex items-center gap-1 glitch-nav-container">
           {links.map((l) => (
             <Link
               key={l.to}
@@ -51,16 +52,16 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <SpaceButton to="/contact" className="hidden md:flex scale-75 origin-right">
-            Get a Quote
-          </SpaceButton>
-          <button
-            className="md:hidden p-2 rounded-md hover:bg-muted"
-            onClick={() => setOpen((o) => !o)}
-            aria-label="Menu"
-          >
-            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+          <div className="hidden lg:flex items-center">
+            <SpaceButton to="/contact" className="scale-75 origin-right">
+              Get a Quote
+            </SpaceButton>
+          </div>
+          <div className="lg:hidden relative w-12 h-12 flex items-center justify-center">
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[45%] pointer-events-auto z-50">
+              <MobileMenuButton onClick={() => setOpen((o) => !o)} />
+            </div>
+          </div>
         </div>
       </div>
 
@@ -68,7 +69,7 @@ export function Navbar() {
         <motion.div
           initial={{ height: 0, opacity: 0 }}
           animate={{ height: "auto", opacity: 1 }}
-          className="md:hidden border-t border-border bg-background/95"
+          className="lg:hidden border-t border-border bg-background/95"
         >
           <div className="container-x py-3 flex flex-col">
             {links.map((l) => (
